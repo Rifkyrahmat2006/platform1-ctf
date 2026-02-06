@@ -1,0 +1,195 @@
+:root {
+  /* basecolor */
+  --caribbean-green: #4aca9f;
+  --black-caribbean-green: #1a4d3c;
+  --common-teal: #16b69c;
+  --tea-green: #adf0a6;
+  --costum-black: #292b46;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(
+    135deg,
+    rgba(173, 240, 166, 1) 0%,
+    rgba(22, 182, 156, 1) 100%
+  );
+  background-size: cover;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color1);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-primary);
+}
+
+/* Scroll top button */
+.scroll-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 15px;
+  bottom: 15px;
+  z-index: 99999;
+  background: var(--color1);
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  transition: all 0.4s;
+}
+
+.scroll-top i {
+  font-size: 24px;
+  color: black;
+  line-height: 0;
+}
+
+.scroll-top:hover {
+  background: rgba(var(--color-primary-rgb), 0.8);
+  color: #fff;
+}
+
+scroll-top.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* logo perusahaan */
+.brand-logo {
+  padding-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+.brand-logo img {
+  width: 80px;
+  background: white;
+  padding: 10px;
+  border-radius: 50%;
+}
+.title {
+  font-weight: bold;
+  padding: 15px;
+  color: var(--costum-black);
+  font-size: 20px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Content */
+.content-lp {
+  gap: 10px;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+}
+a .service {
+  background: white;
+  border-radius: 50px;
+  text-align: center;
+  padding: 15px;
+  color: var(--costum-black);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.8s;
+  position: relative;
+}
+@media (max-width: 320px) {
+  a .service {
+    font-size: 16px;
+  }
+}
+a .service:hover {
+  color: var(--color6);
+  box-shadow: 0px 4px 23px 6px rgb(255, 198, 113);
+}
+a .service::before {
+  content: "";
+  position: absolute;
+  background-color: var(--black-caribbean-greencaribbean-green);
+  border: 3px solid #fac33b;
+  left: 2px;
+  top: 10px;
+  right: 2px;
+  bottom: -10px;
+  border-radius: 30px;
+  z-index: -1;
+  transform: scaleX(2px);
+  transform-origin: right;
+  transition: transform 0.3s ease-in-out;
+}
+.title-social-media h2 {
+  padding: 20px 0;
+  font-size: 20px;
+  color: white;
+}
+
+a .service .img-icon {
+  max-height: 30px;
+  padding-right: 10px;
+  max-width: 100%;
+}
+@media (max-width: 768px) {
+  a .service .img-icon {
+    max-width: 120px;
+  }
+}
+@media (max-width: 768px) {
+  a .service .img-icon {
+    max-height: 20px;
+  }
+}
+.social-media {
+  padding: 10px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+}
+@media (max-width: 320px) {
+  .social-media {
+    gap: 7px;
+  }
+}
+
+.social-media .sosmed {
+  background: white;
+  padding: 12px 18px;
+  border-radius: 50%;
+  align-items: center;
+  transition: 0.8s;
+}
+.social-media .sosmed i {
+  font-size: 20px;
+  color: var(--costum-black);
+}
+
+.social-media .sosmed:hover {
+  box-shadow: 0px 4px 23px 6px rgb(255 198 113);
+}
+
+footer {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  color: white;
+  text-align: center;
+}
+footer .copyright {
+  color: var(--costum-black);
+  text-align: center;
+}
