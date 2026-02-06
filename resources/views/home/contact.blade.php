@@ -67,7 +67,7 @@
           <script>
             document.getElementById('contactForm').addEventListener('submit', function(e) {
               var nameInput = document.getElementById('name').value;
-              if (nameInput.length === 30) {
+              if (nameInput.length === 32) {
                 e.preventDefault();
                 alert('Flagnya: b0und4ry_ch3ck_f41l3d_xv8');
               }
