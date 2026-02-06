@@ -43,32 +43,19 @@
         </div>
 
         <div class="col-lg-6 mt-5">
-          <form class="php-email-form" role="form" action="contact-us/store" method="POST">
+          <form class="php-email-form" role="form" action="contact-us/store" method="POST" id="contactForm">
             @csrf
             <div class="row">
               <div class="col-md-6 form-group">
                 <input class="form-control" id="name" name="name" type="text" placeholder="Name" required>
               </div>
               <div class="col-md-6 form-group mt-3 mt-md-0">
-                <input class="form-control" id="company-name" name="companyName" type="text"
-                  placeholder="Company/Institution Name" required>
-              </div>
-            </div>
-            <div class="row mt-3">
-              <div class="col-md-6 form-group">
-                <input class="form-control" id="phone" name="phone" type="number" placeholder="Phone Number"
-                  required>
-              </div>
-              <div class="col-md-6 form-group mt-3 mt-md-0">
                 <input class="form-control" id="email" name="email" type="email" placeholder="Your Email"
-                  required>
+                  disabled>
               </div>
             </div>
             <div class="form-group mt-3">
-              <input class="form-control" id="subject" name="subject" type="text" placeholder="Subject" required>
-            </div>
-            <div class="form-group mt-3">
-              <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
+              <textarea class="form-control" name="message" rows="5" placeholder="Message" disabled></textarea>
             </div>
             {{-- <div class="my-3">
               <div class="loading">Loading</div>
@@ -77,6 +64,15 @@
             </div> --}}
             <div class="text-center"><button class="w-100" type="submit">Kirim Pesan</button></div>
           </form>
+          <script>
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+              var nameInput = document.getElementById('name').value;
+              if (nameInput.length === 30) {
+                e.preventDefault();
+                alert('Flagnya: b0und4ry_ch3ck_f41l3d_xv8');
+              }
+            });
+          </script>
         </div>
         @if (Session::has('success'))
           <script>

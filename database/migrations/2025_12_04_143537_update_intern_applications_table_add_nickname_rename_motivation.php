@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -13,8 +14,10 @@ return new class extends Migration
     {
         Schema::table('intern_applications', function (Blueprint $table) {
             $table->string('nickname')->after('full_name')->nullable();
-            $table->renameColumn('motivation_letter', 'cover_letter');
         });
+
+        // Use CHANGE COLUMN for MariaDB compatibility (RENAME COLUMN not supported in older versions)
+        DB::statement('ALTER TABLE intern_applications CHANGE motivation_letter cover_letter TEXT NULL');
     }
 
     /**
@@ -24,7 +27,8 @@ return new class extends Migration
     {
         Schema::table('intern_applications', function (Blueprint $table) {
             $table->dropColumn('nickname');
-            $table->renameColumn('cover_letter', 'motivation_letter');
         });
+
+        DB::statement('ALTER TABLE intern_applications CHANGE cover_letter motivation_letter TEXT NULL');
     }
 };
